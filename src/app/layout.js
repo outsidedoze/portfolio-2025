@@ -64,8 +64,10 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* Microsoft Clarity */}
-        <Script id="clarity" strategy="afterInteractive">
+        {/* Microsoft Clarity. The script id must NOT be "clarity": an element with that id becomes
+            window.clarity, the loader below then keeps it instead of its queue function, and
+            Clarity's tag throws before it starts, so nothing is ever recorded. */}
+        <Script id="ms-clarity-init" strategy="afterInteractive">
           {`
             if (!window.__noTrack) (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
